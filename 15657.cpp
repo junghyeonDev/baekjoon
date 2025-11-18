@@ -1,0 +1,42 @@
+#include <iostream>
+#include <algorithm>
+using namespace std;
+int N, M;
+int arr[9];
+int input[9];
+int value[9];
+bool visited[9];
+
+void dfs(int depth) {
+    if(depth == M) {
+        for(int i = 0; i < M; i++) {
+            cout << arr[i] << ' ';
+        }
+        cout << '\n';
+        return;
+    }
+
+    for(int i = 1; i <= N; i++) {
+        if(value[i] >= arr[depth - 1] || depth == 0) {
+            arr[depth] = value[i];
+            dfs(depth + 1);
+        }
+    }
+}
+
+int main() {
+	cin.tie(NULL);
+	cout.tie(NULL);
+	ios_base::sync_with_stdio(false);
+
+    cin >> N >> M;
+    for(int i = 0; i < N; i++) {
+        cin >> input[i];
+    }
+    sort(input, input + N);
+    for(int i = 0; i < N; i++) {
+        value[i + 1] = input[i];
+    }
+    dfs(0);
+    return 0;
+}
